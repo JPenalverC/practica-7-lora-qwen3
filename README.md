@@ -147,11 +147,13 @@ Respuestas originales en `resultados/test/*.jsonl`; tabla y matrices de confusi�
 
 ## 10. Publicación en Hugging Face Hub
 
-- **Adaptador:** https://huggingface.co/JPenalver/qwen3-0.6b-lora-soporte-acme (repositorio **privado**; commit
+- **Adaptador:** https://huggingface.co/JPenalver/qwen3-0.6b-lora-soporte-acme (repositorio **público**; commit
   `f9e68612`). Incluye `adapter_model.safetensors` (40 MB), la configuración de LoRA, el tokenizer con su chat
   template y la *model card* con modelo base, datos, configuración, resultados, licencia (Apache-2.0) y
   limitaciones. Hay una copia de la *model card* en [docs/model_card.md](docs/model_card.md).
-- `publicar_adaptador.py` crea el repositorio privado, genera la *model card* y sube el adaptador.
+- `publicar_adaptador.py` crea el repositorio (privado por defecto, `--publico` para hacerlo público), genera la
+  *model card* y sube el adaptador. Se publicó como privado y después se hizo público para facilitar la corrección:
+  solo contiene datos sintéticos.
 - `recargar_desde_hub.py` descarga el adaptador desde el Hub en una carpeta limpia (sin la copia local), lo monta
   sobre el modelo base y clasifica una incidencia del test (`resultados/recarga_hub.json`):
 
@@ -160,10 +162,6 @@ Respuestas originales en `resultados/test/*.jsonl`; tabla y matrices de confusi�
   | "Soy del equipo de marketing. La pantalla externa no da imagen. Tengo que entregar un informe hoy y no puedo." | `hardware` / `alta` | `{"categoria": "hardware", "prioridad": "alta", "respuesta": "Revisa los permisos de pantalla externa; enviaremos a un técnico a revisar laatura. ..."}` · JSON válido · categoría y prioridad correctas |
 
   La respuesta contiene una errata generada por el modelo ("laatura"); se conserva porque es la salida original.
-
-Como el repositorio es privado, para verlo hay que iniciar sesión con la cuenta propietaria. Para la corrección se
-puede hacer público con `python publicar_adaptador.py --publico` o desde *Settings* en Hugging Face.
-
 ## 11. Cómo repetir el experimento
 
 ```bash
@@ -204,5 +202,5 @@ python -m unittest -v
 - [x] Mismos parámetros de generación y el mismo límite de salida.
 - [x] JSON pedido por el prompt, sin JSON mode ni reparación; validador único; métricas sobre los 30 casos.
 - [x] Protocolo y datos conservados para la sesión 8 ([docs/protocolo.md](docs/protocolo.md)).
-- [x] Adaptador publicado en el Hub (privado) con *model card*, recargado desde el Hub y con una predicción.
+- [x] Adaptador publicado en el Hub (público) con *model card*, recargado desde el Hub y con una predicción.
 - [x] Ampliación opcional: tres errores analizados con mejoras propuestas, sin reajustar con el test.
