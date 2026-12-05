@@ -1,0 +1,19 @@
+{
+  "prompt_identico_a_inferencia": true,
+  "tokens_prompt": 342,
+  "tokens_completion": 44,
+  "completion_decodificada": "{\"categoria\": \"correo\", \"prioridad\": \"baja\", \"respuesta\": \"Actualiza la firma en Configuración > Firma de correo. Lo atenderemos en cuanto sea posible.\"}<|im_end|>\n",
+  "recuento_tokens_especiales": {
+    "<|im_start|>": 3,
+    "<|im_end|>": 3,
+    "<think>": 1,
+    "</think>": 1
+  },
+  "esperado": {
+    "<|im_start|>": 3,
+    "<|im_end|>": 3,
+    "<think>": 1,
+    "</think>": 1
+  },
+  "sin_duplicados": true
+}

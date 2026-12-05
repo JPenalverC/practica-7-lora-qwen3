@@ -1,0 +1,45 @@
+{
+  "ejemplos_train": 240,
+  "ejemplos_validacion": 30,
+  "pasos": 90,
+  "epocas": 3,
+  "loss_entrenamiento_final": 0.4334,
+  "eval_loss_por_epoca": [
+    0.9356,
+    1.0652,
+    1.1577
+  ],
+  "duracion_s": 91.9,
+  "parametros_entrenables": 10092544,
+  "parametros_totales": 606142464,
+  "porcentaje_entrenable": 1.665,
+  "hardware": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "configuracion_lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "task_type": "CAUSAL_LM"
+  },
+  "configuracion_entrenamiento": {
+    "num_train_epochs": 3,
+    "learning_rate": 0.0002,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "per_device_train_batch_size": 8,
+    "per_device_eval_batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "max_length": 512,
+    "bf16": true,
+    "seed": 42
+  }
+}
