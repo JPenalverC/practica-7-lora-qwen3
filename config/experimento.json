@@ -1,0 +1,39 @@
+{
+  "_descripcion": "Configuración FIJA del experimento. Es la misma para las tres condiciones y no se ajusta con el test.",
+  "modelo": {
+    "variable_id": "OPEN_MODEL_ID",
+    "variable_revision": "OPEN_MODEL_REVISION",
+    "chat_template_kwargs": {"enable_thinking": false}
+  },
+  "generacion": {
+    "do_sample": false,
+    "max_new_tokens": 160,
+    "_nota": "Decodificación voraz (greedy) y el mismo límite de salida para básico, few-shot y LoRA."
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "task_type": "CAUSAL_LM"
+  },
+  "entrenamiento": {
+    "num_train_epochs": 3,
+    "learning_rate": 0.0002,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "per_device_train_batch_size": 8,
+    "per_device_eval_batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "max_length": 512,
+    "bf16": true,
+    "seed": 42,
+    "_nota": "Configuración fija elegida antes de entrenar. No hay búsqueda de hiperparámetros."
+  },
+  "prompts": {
+    "basico": "prompts/basico.txt",
+    "fewshot": "prompts/fewshot.json"
+  },
+  "datos": "datos/manifiesto.json"
+}

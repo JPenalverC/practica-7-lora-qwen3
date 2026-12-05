@@ -1,0 +1,76 @@
+{
+  "_descripcion": "Ejemplos few-shot: todos salen del ENTRENAMIENTO. Se comparan solo en VALIDACIÓN y la versión elegida se congela antes de evaluar el test.",
+  "versiones": {
+    "v1": {
+      "descripcion": "6 ejemplos: uno por categoría, prioridades variadas",
+      "ids": [
+        "tr-074",
+        "tr-026",
+        "tr-012",
+        "tr-001",
+        "tr-008",
+        "tr-010"
+      ],
+      "validacion": {
+        "json_valido_pct": 96.7,
+        "categoria_pct": 76.7,
+        "prioridad_pct": 66.7,
+        "ambas_pct": 50.0
+      }
+    },
+    "v2": {
+      "descripcion": "12 ejemplos: dos por categoría y 3 de cada prioridad",
+      "ids": [
+        "tr-074",
+        "tr-013",
+        "tr-026",
+        "tr-004",
+        "tr-012",
+        "tr-015",
+        "tr-001",
+        "tr-007",
+        "tr-040",
+        "tr-008",
+        "tr-017",
+        "tr-010"
+      ],
+      "validacion": {
+        "json_valido_pct": 100.0,
+        "categoria_pct": 80.0,
+        "prioridad_pct": 70.0,
+        "ambas_pct": 56.7
+      }
+    },
+    "v3": {
+      "descripcion": "v2 + 5 ejemplos: más casos 'alta' de una sola persona y más hardware (errores vistos en validación)",
+      "ids": [
+        "tr-074",
+        "tr-013",
+        "tr-026",
+        "tr-004",
+        "tr-012",
+        "tr-015",
+        "tr-001",
+        "tr-007",
+        "tr-040",
+        "tr-008",
+        "tr-017",
+        "tr-010",
+        "tr-059",
+        "tr-038",
+        "tr-055",
+        "tr-002",
+        "tr-211"
+      ],
+      "validacion": {
+        "json_valido_pct": 100.0,
+        "categoria_pct": 80.0,
+        "prioridad_pct": 63.3,
+        "ambas_pct": 53.3
+      }
+    }
+  },
+  "congelada": "v2",
+  "congelada_el": "2026-12-04T22:43:31+00:00",
+  "motivo": "Mejor resultado en validación (100 % JSON válido, 80 % categoría, 70 % prioridad). v3 empeoró la prioridad. Congelada antes de evaluar el test."
+}
