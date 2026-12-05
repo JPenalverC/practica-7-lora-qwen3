@@ -1,0 +1,4 @@
+﻿condicion;json_valido_pct;categoria_pct;prioridad_pct;ambas_pct;duracion_media_s;tokens_entrada_medios;tokens_salida_medios;limite_tokens_alcanzado
+basico;100.0;40.0;20.0;6.7;1.196;346.3;51.8;0
+fewshot;100.0;76.7;43.3;33.3;1.148;1457.3;47.3;0
+lora;100.0;80.0;90.0;73.3;2.146;346.3;48.5;0
