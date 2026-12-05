@@ -44,7 +44,7 @@ practica-7-lora-qwen3/
 │   └── comparacion.md / .csv # Tabla comparativa y matrices de confusión
 ├── tests/                    # 12 pruebas
 ├── generar_datos.py · evaluar.py · entrenar_lora.py · resumir.py
-├── publicar_adaptador.py · recargar_desde_hub.py
+├── publicar_adaptador.py · recargar_desde_hub.py · probar.py
 └── requirements.in · requirements.lock · .env.example
 ```
 
@@ -162,7 +162,31 @@ Respuestas originales en `resultados/test/*.jsonl`; tabla y matrices de confusi�
   | "Soy del equipo de marketing. La pantalla externa no da imagen. Tengo que entregar un informe hoy y no puedo." | `hardware` / `alta` | `{"categoria": "hardware", "prioridad": "alta", "respuesta": "Revisa los permisos de pantalla externa; enviaremos a un técnico a revisar laatura. ..."}` · JSON válido · categoría y prioridad correctas |
 
   La respuesta contiene una errata generada por el modelo ("laatura"); se conserva porque es la salida original.
-## 11. Cómo repetir el experimento
+## 11. Probar el modelo con tus propias incidencias
+
+`probar.py` descarga el adaptador desde Hugging Face Hub y clasifica lo que escribas, mostrando a la vez el
+modelo base (sin entrenar) y el ajustado:
+
+```bash
+python probar.py                                   # modo interactivo ('salir' para terminar)
+python probar.py --texto "La VPN no conecta y no puedo trabajar"
+python probar.py --adaptador modelos/lora-soporte  # usando la copia local
+```
+
+Ejemplos reales, con incidencias nuevas que no están en ningún grupo de datos:
+
+| Incidencia | Modelo base | LoRA |
+|---|---|---|
+| La VPN no conecta y no puedo trabajar | red / alta ✔ | red / alta ✔ |
+| Necesito una copia de la factura de marzo, no hay prisa | red / alta ✘ | facturacion / baja ✔ |
+| La impresora va lenta pero al final imprime | red / media ✘ | hardware / media ✔ |
+| ¿Cómo pongo una respuesta automática de vacaciones? | red / alta ✘ | correo / baja ✔ |
+
+El modelo base responde `red` casi siempre. El ajustado clasifica bien estos casos, pero el texto de la respuesta
+puede inventar pasos (por ejemplo, "Cuenta > Facturación" para la respuesta automática del correo): aprende el
+estilo de las respuestas, no un conocimiento verificado.
+
+## 12. Cómo repetir el experimento
 
 ```bash
 uv venv --python 3.13 .venv
@@ -182,7 +206,7 @@ python recargar_desde_hub.py --repo USUARIO/qwen3-0.6b-lora-soporte-acme
 python -m unittest -v
 ```
 
-## 12. Limitaciones
+## 13. Limitaciones
 
 - Los datos son de plantilla: su lenguaje es mucho más regular que el de las incidencias reales.
 - 30 casos de test: cada uno vale 3,3 puntos porcentuales, así que las diferencias pequeñas no son significativas.
@@ -190,7 +214,7 @@ python -m unittest -v
   breve no se evalúa automáticamente.
 - El entrenamiento con GPU en bf16 no es determinista bit a bit: al repetirlo, los resultados pueden variar ligeramente.
 
-## 13. Cumplimiento de requisitos
+## 14. Cumplimiento de requisitos
 
 - [x] Qwen3-0.6B con Transformers, Datasets, TRL y PEFT; `OPEN_MODEL_ID` configurado y versiones registradas.
 - [x] 240 / 30 / 30 ejemplos sin duplicados entre grupos; categorías, prioridades y JSON definidos antes de empezar.
