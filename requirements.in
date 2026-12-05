@@ -1,0 +1,11 @@
+# PyTorch con CUDA 13.0 (necesario para GPUs NVIDIA Blackwell, p. ej. RTX 50xx).
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1
+# Mismas versiones que el repositorio del curso (S7/S8).
+transformers==5.19.0
+datasets==5.1.0
+trl==1.14.0
+peft==0.21.2
+accelerate==1.15.0
+huggingface-hub==1.33.0
+python-dotenv==1.2.4

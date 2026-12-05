@@ -1,0 +1,155 @@
+{
+  "semilla": 2026,
+  "categorias": [
+    "acceso",
+    "facturacion",
+    "red",
+    "correo",
+    "hardware",
+    "software"
+  ],
+  "prioridades": [
+    "baja",
+    "media",
+    "alta",
+    "critica"
+  ],
+  "grupos": {
+    "train": {
+      "archivo": "train.jsonl",
+      "ejemplos": 240,
+      "sha256": "e708349ed3136e68a64b3a92a7e29626dbc9e69fc8891cdc84f32a494f19165c",
+      "problemas": [
+        "a01",
+        "a02",
+        "a04",
+        "a07",
+        "a08",
+        "a10",
+        "a11",
+        "a12",
+        "c01",
+        "c03",
+        "c04",
+        "c05",
+        "c07",
+        "c09",
+        "c10",
+        "c12",
+        "f01",
+        "f02",
+        "f03",
+        "f04",
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "h01",
+        "h02",
+        "h04",
+        "h07",
+        "h08",
+        "h09",
+        "h11",
+        "h12",
+        "r01",
+        "r03",
+        "r04",
+        "r05",
+        "r07",
+        "r08",
+        "r11",
+        "r12",
+        "s01",
+        "s03",
+        "s04",
+        "s05",
+        "s07",
+        "s08",
+        "s11",
+        "s12"
+      ],
+      "categorias": {
+        "correo": 40,
+        "hardware": 40,
+        "acceso": 40,
+        "facturacion": 40,
+        "red": 40,
+        "software": 40
+      },
+      "prioridades": {
+        "baja": 72,
+        "media": 93,
+        "alta": 56,
+        "critica": 19
+      }
+    },
+    "validacion": {
+      "archivo": "validacion.jsonl",
+      "ejemplos": 30,
+      "sha256": "a9a44f00d182b9be3bcd317ecfd8ca028e9ebb5091cb6493445ded411b36e768",
+      "problemas": [
+        "a03",
+        "a06",
+        "c06",
+        "c08",
+        "f05",
+        "f07",
+        "h05",
+        "h06",
+        "r02",
+        "r06",
+        "s02",
+        "s06"
+      ],
+      "categorias": {
+        "hardware": 5,
+        "red": 5,
+        "acceso": 5,
+        "correo": 5,
+        "facturacion": 5,
+        "software": 5
+      },
+      "prioridades": {
+        "alta": 4,
+        "baja": 12,
+        "critica": 8,
+        "media": 6
+      }
+    },
+    "test": {
+      "archivo": "test.jsonl",
+      "ejemplos": 30,
+      "sha256": "0f8a7282715fd6faeee7f3e1ee05caa92f176a417f58a177cf365464d64f1e46",
+      "problemas": [
+        "a05",
+        "a09",
+        "c02",
+        "c11",
+        "f06",
+        "f08",
+        "h03",
+        "h10",
+        "r09",
+        "r10",
+        "s09",
+        "s10"
+      ],
+      "categorias": {
+        "correo": 5,
+        "facturacion": 5,
+        "acceso": 5,
+        "software": 5,
+        "hardware": 5,
+        "red": 5
+      },
+      "prioridades": {
+        "baja": 9,
+        "media": 9,
+        "alta": 6,
+        "critica": 6
+      }
+    }
+  },
+  "comprobaciones": "sin textos duplicados ni problemas compartidos entre grupos"
+}

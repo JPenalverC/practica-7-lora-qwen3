@@ -1,0 +1,2 @@
+# Los datos se versionan byte a byte: su SHA-256 está en datos/manifiesto.json.
+datos/*.jsonl -text
