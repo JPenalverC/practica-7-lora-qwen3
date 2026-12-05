@@ -1,0 +1,23 @@
+{
+  "repo": "JPenalver/qwen3-0.6b-lora-soporte-acme",
+  "archivos_descargados": [
+    ".cache",
+    ".gitattributes",
+    "README.md",
+    "adapter_config.json",
+    "adapter_model.safetensors",
+    "chat_template.jinja",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ],
+  "incidencia": "Soy del equipo de marketing. La pantalla externa no da imagen. Tengo que entregar un informe hoy y no puedo. Gracias de antemano.",
+  "esperado": {
+    "categoria": "hardware",
+    "prioridad": "alta"
+  },
+  "salida_original": "{\"categoria\": \"hardware\", \"prioridad\": \"alta\", \"respuesta\": \"Revisa los permisos de pantalla externa; enviaremos a un técnico a revisar laatura. Le damos prioridad alta y te contactaremos en breve.\"}",
+  "json_valido": true,
+  "motivo_validador": "ok",
+  "acierta_categoria": true,
+  "acierta_prioridad": true
+}
