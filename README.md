@@ -184,7 +184,8 @@ Ejemplos reales, con incidencias nuevas que no están en ningún grupo de datos:
 
 El modelo base responde `red` casi siempre. El ajustado clasifica bien estos casos, pero el texto de la respuesta
 puede inventar pasos (por ejemplo, "Cuenta > Facturación" para la respuesta automática del correo): aprende el
-estilo de las respuestas, no un conocimiento verificado.
+estilo de las respuestas, no un conocimiento verificado. Las respuestas completas están en
+[resultados/pruebas_propias.md](resultados/pruebas_propias.md).
 
 ## 12. Cómo repetir el experimento
 
